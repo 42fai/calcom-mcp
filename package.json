@@ -1,0 +1,61 @@
+{
+  "name": "@42fai/calcom-mcp",
+  "version": "0.1.0",
+  "description": "Model Context Protocol server for Cal.com — list event types, find slots, book and manage meetings from any MCP client (Claude Desktop, Claude Code, Cursor).",
+  "type": "module",
+  "bin": {
+    "calcom-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "inspect": "npx @modelcontextprotocol/inspector tsx src/index.ts",
+    "prepublishOnly": "npm run build && npm test"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "cal.com",
+    "calendar",
+    "scheduling",
+    "claude",
+    "anthropic",
+    "ai-agent"
+  ],
+  "author": "42fai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/42fai/calcom-mcp.git"
+  },
+  "homepage": "https://github.com/42fai/calcom-mcp",
+  "bugs": {
+    "url": "https://github.com/42fai/calcom-mcp/issues"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.29.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.5.0",
+    "vitest": "^2.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
